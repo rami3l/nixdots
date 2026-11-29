@@ -8,7 +8,6 @@ in {
   # Linux
   programs = lib.mkIf stdenv.hostPlatform.isLinux {
     ghostty.enable = true;
-    noctalia.enable = true;
   };
 
   home.packages = lib.mkIf stdenv.hostPlatform.isLinux (with pkgs; [
