@@ -1,7 +1,7 @@
 [user]
   name = rami3l
   email = rami3l@outlook.com
-  signingkey = 39A0730456190C3A
+  signingkey = 2E9F219A7176E799
 [init]
   defaultBranch = master
 [commit]
