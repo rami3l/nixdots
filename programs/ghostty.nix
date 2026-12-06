@@ -6,9 +6,12 @@
   inherit (pkgs) stdenv;
 
   fontCfg = {
-    font-family = "Iosevka Term";
-    font-feature = "+ss05";
+    font-family = "M PLUS Code Latin";
     font-size = 15;
+
+    # font-family = "Iosevka Term";
+    # font-feature = "+ss05";
+    # font-size = 15;
 
     # font-family = "Input Mono Narrow";
     # font-size = 14;
