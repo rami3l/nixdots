@@ -15,6 +15,24 @@ action = "revisions.arrange"
 key = "shift+o"
 scope = "revisions"
 
+# Reuse description of an existing commit.
+
+[[actions]]
+name = "revisions.reuse_description"
+lua = '''
+local cursor = revisions.current()
+local desc, err = jj("log", "-r", cursor, "-T", "description", "--no-graph")
+if err then flash({text = err, error = true}) return end
+local _, err = jj("new", cursor, "-m", desc)
+if err then flash({text = err, error = true}) return end
+revisions.refresh({keep_selections = true})
+'''
+
+[[bindings]]
+action = "revisions.reuse_description"
+key = "shift+n"
+scope = "revisions"
+
 # Quit/Cancel actions.
 
 [[bindings]]
