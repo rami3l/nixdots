@@ -33,9 +33,12 @@ in {
     stateVersion = "26.05";
   };
 
-  nix.gc = {
-    automatic = true;
-    options = "--delete-older-than 30d";
+  nix = {
+    settings.experimental-features = ["flakes" "nix-command"];
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 30d";
+    };
   };
   nixpkgs.config.allowUnfree = true;
 
