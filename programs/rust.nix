@@ -8,6 +8,7 @@
     cargo-release
     cargo-sweep
     cargo-watch
+    clang
     cmake
     # cargo-valgrind
     kache
