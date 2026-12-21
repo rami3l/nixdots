@@ -67,6 +67,7 @@ in {
       zellij
     ]
     ++ optionals stdenv.hostPlatform.isLinux [
+      unzip
       wl-clipboard
     ]
     ++ optionals stdenv.hostPlatform.isDarwin [
