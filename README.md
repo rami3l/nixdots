@@ -9,14 +9,31 @@ to change):
 > git clone https://github.com/rami3l/nixdots ~/.config/nixdots
 ```
 
-After that, run the following command to bootstrap the build (replace
-`<profile>` with the actual profile name such as `macos` or `linux`):
+### NixOS + Home Manager
+
+NixOS profiles are named after the hostname of the machine, which then import
+the corresponding Home Manager profile. To apply the configuration, run:
+
+```console
+> sudo nixos-rebuild switch --flake ".#$(hostname)"
+```
+
+### Home Manager only
+
+Run the following command to bootstrap the build (replace `<profile>` with the
+actual profile name such as `macos` or `linux`):
 
 ```console
 > nix run home-manager -- switch --flake .#<profile>
 ```
 
-## Enable GPU Acceleration
+Afterwards, you can apply the configuration like so:
+
+```console
+> home-manager switch --flake .#<profile>
+```
+
+#### Enable GPU Acceleration
 
 With `targets.genericLinux.enable = true`, [there should be a warning][warning]
 when doing the `switch` if the graphics libraries are not configured correctly.

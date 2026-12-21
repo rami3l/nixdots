@@ -1,8 +1,6 @@
 {pkgs, ...}: {
   fonts.fontconfig.enable = true;
 
-  nixpkgs.config.input-fonts.acceptLicense = true;
-
   home.packages = with pkgs; [
     # Mono
     agave
