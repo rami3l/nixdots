@@ -34,7 +34,8 @@ end
 
 # Nix
 fish_add_path -gm $HOME/.nix-profile/bin
-source $HOME/.nix-profile/etc/profile.d/hm-session-vars.fish
+set -l hm_session_vars $HOME/.nix-profile/etc/profile.d/hm-session-vars.fish
+test -f $hm_session_vars && source $hm_session_vars
 
 # Abbreviations and aliases
 if status is-interactive
