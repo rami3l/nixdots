@@ -1,0 +1,112 @@
+{
+  pkgs,
+  const,
+  ...
+}: let
+  inherit (const) username;
+in {
+  nix.settings.experimental-features = ["flakes" "nix-command"];
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    backupFileExtension = "bak";
+  };
+
+  # Select internationalisation properties.
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "C.UTF-8";
+    LC_IDENTIFICATION = "C.UTF-8";
+    LC_MEASUREMENT = "C.UTF-8";
+    LC_MONETARY = "C.UTF-8";
+    LC_NAME = "C.UTF-8";
+    LC_NUMERIC = "C.UTF-8";
+    LC_PAPER = "C.UTF-8";
+    LC_TELEPHONE = "C.UTF-8";
+    LC_TIME = "C.UTF-8";
+  };
+
+  # Configure keymap in X11
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "mac";
+  };
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.${username} = {
+    isNormalUser = true;
+    shell = pkgs.fish;
+    description = "Gen Li";
+    extraGroups = ["networkmanager" "wheel"];
+  };
+
+  # List packages installed in system profile.
+  # You can use https://search.nixos.org/ to find more packages (and options).
+  environment.systemPackages = with pkgs; [
+    fastfetch
+    git
+    neovim
+
+    ghostty
+    grim
+    libsecret
+    nautilus
+    polkit_gnome
+    slurp
+    ungoogled-chromium
+    wl-clipboard
+    xdg-utils
+    xwayland-satellite
+  ];
+
+  # Desktop services and programs
+  services = {
+    automatic-timezoned.enable = true;
+    gnome.gnome-keyring.enable = true;
+    gvfs.enable = true;
+
+    greetd = {
+      enable = true;
+      settings.default_session = {
+        user = "greeter";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd ${pkgs.niri}/bin/niri-session";
+      };
+    };
+
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      pulse.enable = true;
+    };
+
+    udisks2.enable = true;
+  };
+
+  programs = {
+    fish.enable = true;
+
+    nix-ld.enable = true;
+
+    niri.enable = true;
+    noctalia = {
+      enable = true;
+      recommendedServices.enable = true;
+    };
+
+    dconf.enable = true;
+    seahorse.enable = true;
+  };
+
+  security = {
+    polkit.enable = true;
+    pam.services.greetd.enableGnomeKeyring = true;
+  };
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [pkgs.xdg-desktop-portal-gtk];
+    config.common."org.freedesktop.impl.portal.Settings" = "gtk";
+  };
+}

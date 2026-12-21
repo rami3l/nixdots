@@ -11,6 +11,6 @@ in {
     pinentry.package =
       if stdenv.hostPlatform.isDarwin
       then pkgs.pinentry_mac
-      else pkgs.pinentry-gnome3;
+      else pkgs.pinentry-qt;
   };
 }

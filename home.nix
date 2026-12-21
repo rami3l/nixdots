@@ -33,15 +33,11 @@ in {
     stateVersion = "26.05";
   };
 
-  nix = {
-    settings.experimental-features = ["flakes" "nix-command"];
-    gc = {
-      automatic = true;
-      options = "--delete-older-than 30d";
-    };
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 30d";
   };
-  nixpkgs.config.allowUnfree = true;
 
   programs.home-manager.enable = true;
-  targets.genericLinux.enable = stdenv.hostPlatform.isLinux;
+  targets.genericLinux.enable = stdenv.hostPlatform.isLinux && !const.isNixOS;
 }

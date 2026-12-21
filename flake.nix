@@ -27,39 +27,86 @@
     pacaptr-src,
     rustup-src,
     ...
-  }: let
+  }
+  : let
     username = "rami3l";
 
-    mkHome = {
-      system,
-      homeDirectory,
-    }: let
-      const = {inherit username homeDirectory;};
-
-      pkgs = nixpkgs.legacyPackages.${system}.extend (final: _prev: {
-        pacaptr-unstable = final.callPackage ./pkgs/pacaptr-unstable {inherit pacaptr-src;};
-        rustup-unstable = final.callPackage ./pkgs/rustup-unstable {inherit rustup-src;};
-      });
-    in
-      home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-
-        modules = [
-          homebrew.homeManagerModules.default
-          ./home.nix
-        ];
-        extraSpecialArgs = {inherit const;};
-      };
-  in {
-    homeConfigurations = {
-      macos = mkHome {
+    homes = {
+      macos = {
         system = "aarch64-darwin";
         homeDirectory = "/Users/${username}";
       };
-      linux = mkHome {
+      linux = {
         system = "x86_64-linux";
         homeDirectory = "/home/${username}";
       };
     };
+
+    customOverlay = final: _prev: {
+      pacaptr-unstable = final.callPackage ./pkgs/pacaptr-unstable {inherit pacaptr-src;};
+      rustup-unstable = final.callPackage ./pkgs/rustup-unstable {inherit rustup-src;};
+    };
+
+    mkConst = {
+      home,
+      isNixOS ? false,
+    }: {
+      inherit (home) homeDirectory;
+      inherit username isNixOS;
+    };
+
+    commonImports = [./nixpkgs-config.nix];
+    homeImports = [
+      homebrew.homeManagerModules.default
+      ./home.nix
+    ];
+  in {
+    homeConfigurations =
+      builtins.mapAttrs (
+        _: home:
+          home-manager.lib.homeManagerConfiguration {
+            pkgs = nixpkgs.legacyPackages.${home.system}.extend customOverlay;
+            modules = commonImports ++ homeImports;
+            extraSpecialArgs = {const = mkConst {inherit home;};};
+          }
+      )
+      homes;
+
+    nixosConfigurations = let
+      inherit (nixpkgs) lib;
+      home = homes.linux;
+
+      specialArgs = {
+        const = mkConst {
+          inherit home;
+          isNixOS = true;
+        };
+      };
+    in
+      lib.genAttrs ["RaXPS15"] (
+        hostName: let
+          extras = {
+            networking = {inherit hostName;};
+            nixpkgs.overlays = [customOverlay];
+            home-manager = {
+              extraSpecialArgs = specialArgs;
+              users.${username}.imports = homeImports;
+            };
+          };
+        in
+          lib.nixosSystem {
+            inherit specialArgs;
+            inherit (home) system;
+
+            modules =
+              commonImports
+              ++ [
+                home-manager.nixosModules.home-manager
+                ./hosts
+                ./hosts/${hostName}
+                extras
+              ];
+          }
+      );
   };
 }
