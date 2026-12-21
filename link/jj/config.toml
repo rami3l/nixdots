@@ -5,7 +5,7 @@ name = "rami3l"
 email = "rami3l@outlook.com"
 
 [signing]
-behavior = "own"
+behavior = "drop"
 backend = "gpg"
 
 [revsets]
