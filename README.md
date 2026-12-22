@@ -18,7 +18,7 @@ the corresponding Home Manager profile. To apply the configuration, run:
 > sudo nixos-rebuild switch --flake ".#$(hostname)"
 ```
 
-### Home Manager only
+### Home Manager Only
 
 Run the following command to bootstrap the build (replace `<profile>` with the
 actual profile name such as `macos` or `linux`):
