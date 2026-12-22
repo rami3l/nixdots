@@ -19,6 +19,24 @@ _: {
     # };
   };
 
+  # Graphics
+  hardware.nvidia = {
+    # Whether to use open-source drivers
+    open = false;
+
+    # Enable NVIDIA modesetting for better power management and performance
+    modesetting.enable = true;
+    powerManagement.enable = true;
+
+    # Configure PRIME offload
+    prime = {
+      offload.enable = true;
+      # Use the correct Bus IDs for your system!
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
+
   # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
   # and migrated your data accordingly.
   #
