@@ -11,7 +11,7 @@ binds {
 
     // ─── Applications ───
     Mod+Apostrophe                      hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
-    Mod+B                               hotkey-overlay-title="Open Browser" { spawn-sh "gtk-launch $(xdg-settings get default-web-browser)"; }
+    Mod+B                               hotkey-overlay-title="Open Browser" { spawn-sh "xdg-open 'http://about:newtab'"; }
 
     // --- Noctalia ---
     Mod+S                               hotkey-overlay-title="Open Control Center: noctalia controlCenter" { spawn-sh "noctalia msg panel-toggle control-center"; }
