@@ -10,6 +10,10 @@
       url = "github:koalalorenzo/home-manager-brew";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     pacaptr-src = {
       url = "github:rami3l/pacaptr";
@@ -24,6 +28,7 @@
     nixpkgs,
     home-manager,
     homebrew,
+    zen-browser,
     pacaptr-src,
     rustup-src,
     ...
@@ -42,7 +47,9 @@
       };
     };
 
-    customOverlay = final: _prev: {
+    customOverlay = final: prev: {
+      zen-browser = zen-browser.packages."${prev.stdenv.hostPlatform.system}".default;
+
       pacaptr-unstable = final.callPackage ./pkgs/pacaptr-unstable {inherit pacaptr-src;};
       rustup-unstable = final.callPackage ./pkgs/rustup-unstable {inherit rustup-src;};
     };

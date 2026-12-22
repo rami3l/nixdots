@@ -40,6 +40,11 @@ in {
     shell = pkgs.fish;
     description = "Gen Li";
     extraGroups = ["networkmanager" "wheel"];
+
+    packages = with pkgs; [
+      telegram-desktop
+      zen-browser
+    ];
   };
 
   # List packages installed in system profile.
