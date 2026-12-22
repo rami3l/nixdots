@@ -19,6 +19,23 @@ _: {
     # };
   };
 
+  services.keyd = {
+    enable = true;
+
+    keyboards.internal = {
+      ids = ["0001:0001:093d12dc"];
+
+      # Mimic Apple Magic Keyboard's layout:
+      # `Ctrl Alt Meta Space Meta Alt`
+      settings.main = {
+        leftmeta = "leftalt";
+        leftalt = "leftmeta";
+        rightalt = "rightmeta";
+        rightcontrol = "rightalt";
+      };
+    };
+  };
+
   # Graphics
   hardware.nvidia = {
     # Whether to use open-source drivers

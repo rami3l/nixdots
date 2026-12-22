@@ -56,6 +56,7 @@ in {
 
     ghostty
     grim
+    keyd
     libsecret
     nautilus
     polkit_gnome
