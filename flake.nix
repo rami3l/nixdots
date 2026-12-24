@@ -35,7 +35,7 @@
     home-manager,
     nixos-hardware,
     homebrew,
-    # kait2en,
+    kait2en,
     zen-browser,
     pacaptr-src,
     rustup-src,
@@ -135,6 +135,43 @@
             inherit specialArgs modules;
             inherit (home) system;
           })
-      );
+      )
+      // {
+        # Temporary NixOS installation image for the MBP 16,1.
+        RaMBP16Installer = lib.nixosSystem {
+          inherit (home) system;
+
+          modules = [
+            ({
+              modulesPath,
+              pkgs,
+              ...
+            }: {
+              imports = [
+                (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
+
+                kait2en.nixosProfiles.macbookpro16-1
+              ];
+
+              networking.networkmanager.enable = true;
+
+              nix.settings = {
+                experimental-features = ["nix-command" "flakes"];
+                extra-substituters = ["https://nix.channings.me"];
+                extra-trusted-public-keys = ["garage:JZet/fsItH8cJ6SKLci1+BuMIQGDfZSa/8GxGpKcxss="];
+              };
+
+              environment.systemPackages = with pkgs; [
+                git
+                vim
+                usbutils
+                dosfstools
+                btrfs-progs
+                cryptsetup
+              ];
+            })
+          ];
+        };
+      };
   };
 }
