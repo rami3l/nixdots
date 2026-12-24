@@ -15,6 +15,7 @@
       url = "github:koalalorenzo/home-manager-brew";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    kait2en.url = "github:kaiT2en/KaiT2en-NixOS";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,6 +35,7 @@
     home-manager,
     nixos-hardware,
     homebrew,
+    # kait2en,
     zen-browser,
     pacaptr-src,
     rustup-src,
@@ -101,6 +103,10 @@
           hostName = "RaXPS15";
           imports = [nixos-hardware.nixosModules.dell-xps-15-9560];
         }
+        # {
+        #   hostName = "RaMBP16i";
+        #   imports = [kait2en];
+        # }
       ] (
         {
           hostName,
