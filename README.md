@@ -18,6 +18,33 @@ the corresponding Home Manager profile. To apply the configuration, run:
 > sudo nixos-rebuild switch --flake ".#$(hostname)"
 ```
 
+#### Kait2en on MacBookPro16,1
+
+You need to get a copy of `firmware.tar` as described in [this
+document][`FIRMWARE.md`] as the "method 2".
+
+[`FIRMWARE.md`]: https://github.com/kaiT2en/KaiT2en-NixOS/blob/6170869b25c1e98d688a65822ff62b5e89c6e7bb/nix/FIRMWARE.md
+
+To install the drivers to disk, run:
+
+```console
+> sudo mkdir -p /lib/firmware/brcm
+> sudo tar -xf firmware.tar -C /lib/firmware/brcm
+```
+
+The above step is required both inside and after the NixOS installer.
+
+Additionally, inside the installer, the following steps are also required to
+reload the wireless drivers without restarting:
+
+```console
+> sudo modprobe -r brcmfmac_wcc
+> sudo modprobe -r brcmfmac
+> sudo modprobe brcmfmac
+> sudo modprobe -r hci_bcm4377
+> sudo modprobe hci_bcm4377
+```
+
 ### Home Manager Only
 
 Run the following command to bootstrap the build (replace `<profile>` with the
