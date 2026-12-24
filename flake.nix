@@ -90,8 +90,13 @@
         };
       };
     in
-      lib.genAttrs ["RaXPS15"] (
-        hostName: let
+      lib.genAttrs' [
+        {hostName = "RaXPS15";}
+      ] (
+        {
+          hostName,
+          imports ? [],
+        }: let
           extras = {
             networking = {inherit hostName;};
             nixpkgs.overlays = [customOverlay];
@@ -100,20 +105,21 @@
               users.${username}.imports = homeImports;
             };
           };
-        in
-          lib.nixosSystem {
-            inherit specialArgs;
-            inherit (home) system;
 
-            modules =
-              commonImports
-              ++ [
-                home-manager.nixosModules.home-manager
-                ./hosts
-                ./hosts/${hostName}
-                extras
-              ];
-          }
+          modules =
+            imports
+            ++ commonImports
+            ++ [
+              home-manager.nixosModules.home-manager
+              ./hosts
+              ./hosts/${hostName}
+              extras
+            ];
+        in
+          lib.nameValuePair hostName (lib.nixosSystem {
+            inherit specialArgs modules;
+            inherit (home) system;
+          })
       );
   };
 }
