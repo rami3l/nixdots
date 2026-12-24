@@ -144,6 +144,63 @@
       {
         RaXPS15 = {imports = [inputs.nixos-hardware.nixosModules.dell-xps-15-9560];};
         # RaMBP16i = {imports = [kait2en];};
+      }
+      // {
+        # Temporary NixOS installation image for the MBP 16,1.
+        RaMBP16Installer = lib.nixosSystem {
+          inherit specialArgs;
+          inherit (home) system;
+
+          modules = [
+            ({
+              modulesPath,
+              pkgs,
+              ...
+            }: {
+              imports = [
+                {nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];}
+                (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
+                inputs.kait2en.nixosProfiles.macbookpro16-1
+                ./hosts/kait2en-cachyos.nix
+              ];
+
+              # The minimal installer enables ZFS when available, but we don't care about it here.
+              boot.supportedFilesystems.zfs = lib.mkForce false;
+
+              networking.networkmanager.enable = true;
+
+              nix.settings = {
+                experimental-features = ["nix-command" "flakes"];
+                extra-substituters = [
+                  "https://nix-community.cachix.org"
+                  "https://noctalia.cachix.org"
+                  "https://cache.lantian.pub/lantian"
+                  "https://nix.channings.me"
+                ];
+                extra-trusted-public-keys = [
+                  "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+                  "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+                  "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+                  "garage:JZet/fsItH8cJ6SKLci1+BuMIQGDfZSa/8GxGpKcxss="
+                ];
+              };
+
+              environment.systemPackages = with pkgs; [
+                git
+                vim
+                usbutils
+                dosfstools
+                btrfs-progs
+                cryptsetup
+              ];
+
+              # No need to install the hybrid GPU control application
+              # in the temporary installation environment.
+              # The actual GPU runtime-PM kernel module stays enabled.
+              hardware.kait2en.gpuControl.mode = lib.mkForce null;
+            })
+          ];
+        };
       };
   };
 }
