@@ -6,11 +6,13 @@
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
       "https://cache.lantian.pub/lantian"
+      "https://nix.channings.me"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+      "garage:JZet/fsItH8cJ6SKLci1+BuMIQGDfZSa/8GxGpKcxss="
     ];
   };
 
@@ -28,6 +30,10 @@
 
     homebrew = {
       url = "github:koalalorenzo/home-manager-brew";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    kait2en = {
+      url = "github:kaiT2en/KaiT2en-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole.url = "github:noctalia-dev/luciole/cachix";
@@ -137,6 +143,7 @@
       )
       {
         RaXPS15 = {imports = [inputs.nixos-hardware.nixosModules.dell-xps-15-9560];};
+        # RaMBP16i = {imports = [kait2en];};
       };
   };
 }
