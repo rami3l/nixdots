@@ -13,7 +13,6 @@ in {
       cargo-flamegraph
       cargo-nextest
       cargo-release
-      cargo-sweep
       cargo-watch
       cmake
       # cargo-valgrind
