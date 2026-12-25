@@ -6,6 +6,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     homebrew = {
       url = "github:koalalorenzo/home-manager-brew";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,6 +32,7 @@
   outputs = {
     nixpkgs,
     home-manager,
+    nixos-hardware,
     homebrew,
     zen-browser,
     pacaptr-src,
@@ -91,7 +97,10 @@
       };
     in
       lib.genAttrs' [
-        {hostName = "RaXPS15";}
+        {
+          hostName = "RaXPS15";
+          imports = [nixos-hardware.nixosModules.dell-xps-15-9560];
+        }
       ] (
         {
           hostName,

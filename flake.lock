@@ -61,6 +61,26 @@
         "type": "github"
       }
     },
+    "nixos-hardware": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798198005,
+        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797493581,
@@ -97,6 +117,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "homebrew": "homebrew",
+        "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "pacaptr-src": "pacaptr-src",
         "rustup-src": "rustup-src",
