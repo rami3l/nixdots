@@ -25,6 +25,7 @@ auto_locate = true
 enabled = true
 
 [shell]
+font_family = "IBM Plex Sans"
 niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 
