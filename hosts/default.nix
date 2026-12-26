@@ -57,6 +57,7 @@ in {
 
       ghostty
       libsecret
+      loupe
       nautilus
       polkit_gnome
       ungoogled-chromium
