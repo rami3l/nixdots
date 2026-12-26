@@ -55,12 +55,9 @@ in {
     neovim
 
     ghostty
-    grim
-    keyd
     libsecret
     nautilus
     polkit_gnome
-    slurp
     ungoogled-chromium
     wl-clipboard
     xdg-utils
