@@ -34,9 +34,18 @@ mode = "auto"
 source = "wallpaper"
 wallpaper_scheme = "soft"
 
+[theme.templates]
+builtin_ids = ["gtk3", "gtk4", "qt"]
+
 [widget.clock]
 format = "%a %b %e %H:%M"
 
 [widget.media]
 hide_when_no_media = true
 hide_when_idle = true
+
+[plugins]
+enabled = ["rylos/usb-manager", "thaer99ob/default-apps"]
+
+[plugin_settings."rylos/usb-manager"]
+auto_mount = true
