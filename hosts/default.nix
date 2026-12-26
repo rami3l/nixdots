@@ -57,9 +57,11 @@ in {
 
       ghostty
       libsecret
+      loupe
       nautilus
       polkit_gnome
       ungoogled-chromium
+      vlc
       wl-clipboard
       xdg-utils
       xwayland-satellite
