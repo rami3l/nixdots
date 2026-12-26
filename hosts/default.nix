@@ -49,20 +49,32 @@ in {
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-  environment.systemPackages = with pkgs; [
-    fastfetch
-    git
-    neovim
+  environment = {
+    systemPackages = with pkgs; [
+      fastfetch
+      git
+      neovim
 
-    ghostty
-    libsecret
-    nautilus
-    polkit_gnome
-    ungoogled-chromium
-    wl-clipboard
-    xdg-utils
-    xwayland-satellite
-  ];
+      ghostty
+      libsecret
+      nautilus
+      polkit_gnome
+      ungoogled-chromium
+      wl-clipboard
+      xdg-utils
+      xwayland-satellite
+
+      # Thumbnail support
+      ffmpeg-headless
+      ffmpegthumbnailer
+      gdk-pixbuf
+      libheif
+      libheif.out
+      libjxl
+      webp-pixbuf-loader
+    ];
+    pathsToLink = ["share/thumbnailers"];
+  };
 
   # Desktop services and programs
   services = {
