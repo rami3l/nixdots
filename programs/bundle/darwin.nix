@@ -2,26 +2,10 @@
   pkgs,
   lib,
   ...
-}: let
-  inherit (pkgs) stdenv;
-in {
-  # Linux
-  programs = lib.mkIf stdenv.hostPlatform.isLinux {
-    ghostty.enable = true;
-  };
-
-  home.packages = lib.mkIf stdenv.hostPlatform.isLinux (with pkgs; [
-    bitwarden-desktop
-    evolutionWithPlugins
-
-    # HACK: On macOS we still need to install quodlibet v4.7 from GitHub CI.
-    # Switch to homebrew/nixpkgs once its available in any of these.
-    quodlibet-full
-  ]);
-
-  # macOS
+}:
+lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   homebrew = {
-    enable = stdenv.hostPlatform.isDarwin;
+    enable = true;
     enableShellIntegration = false;
 
     taps = [

@@ -7,7 +7,7 @@
 in {
   imports = [
     ./link.nix
-    ./programs/bundle.nix
+    ./programs/bundle
     ./programs/docker.nix
     ./programs/erlang.nix
     ./programs/fastfetch.nix

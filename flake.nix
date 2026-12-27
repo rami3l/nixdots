@@ -40,6 +40,8 @@
     ...
   }
   : let
+    inherit (nixpkgs) lib;
+
     username = "rami3l";
 
     homes = {
@@ -86,7 +88,6 @@
       homes;
 
     nixosConfigurations = let
-      inherit (nixpkgs) lib;
       home = homes.linux;
 
       specialArgs = {
