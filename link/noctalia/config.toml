@@ -6,9 +6,9 @@ enable_notification_sounds = false
 start = ["control-center", "workspaces"]
 center = ["clock", "bar"]
 end = [
-  "media",
   "tray",
   "network",
+  "media",
   "volume",
   "battery",
   "clipboard",
@@ -50,9 +50,6 @@ builtin_ids = ["gtk3", "gtk4", "qt"]
 [widget.bar]
 type = "noctalia/world_clock:bar"
 
-[widget.battery]
-display_mode = "graphic"
-
 [widget.brightness]
 show_label = false
 
@@ -70,7 +67,10 @@ hide_when_idle = true
 show_label = false
 
 [widget.tray]
+drawer = true
 icon_type = "symbolic"
+match_adjacent_spacing = true
+pinned = ["Fcitx", "TelegramDesktop"]
 
 [widget.volume]
 show_label = false
@@ -84,3 +84,6 @@ enabled = [
 
 [plugin_settings."rylos/usb-manager"]
 auto_mount = true
+
+[plugin_settings."thaer99ob/default-apps"]
+manager_placement = "attached"
