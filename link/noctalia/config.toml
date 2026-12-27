@@ -61,7 +61,8 @@ glyph = "brand-apple-filled"
 
 [widget.media]
 hide_when_no_media = true
-hide_when_idle = true
+hide_when_idle = false
+show_progress = true
 
 [widget.network]
 show_label = false
@@ -70,7 +71,7 @@ show_label = false
 drawer = true
 icon_type = "symbolic"
 match_adjacent_spacing = true
-pinned = ["Fcitx", "TelegramDesktop"]
+pinned = ["Fcitx", "TelegramDesktop", "io.github.quodlibet.QuodLibet-1"]
 
 [widget.volume]
 show_label = false
