@@ -18,4 +18,16 @@ lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     # Switch to homebrew/nixpkgs once its available in any of these.
     quodlibet-full
   ];
+
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Papirus";
+      package = pkgs.papirus-icon-theme;
+    };
+  };
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk3";
+  };
 }
