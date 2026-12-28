@@ -5,10 +5,12 @@
     extra-substituters = [
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
+      "https://cache.lantian.pub/lantian"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
     ];
   };
 
@@ -22,6 +24,7 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     homebrew = {
       url = "github:koalalorenzo/home-manager-brew";
@@ -63,8 +66,8 @@
       customOverlay = final: prev: let
         system = prev.stdenv.hostPlatform.system;
       in {
-        luciole = luciole.packages."${system}".default;
-        zen-browser = zen-browser.packages."${system}".default;
+        luciole = luciole.packages.${system}.default;
+        zen-browser = zen-browser.packages.${system}.default;
 
         pacaptr-unstable = final.callPackage ./pkgs/pacaptr-unstable {inherit pacaptr-src;};
         rustup-unstable = final.callPackage ./pkgs/rustup-unstable {inherit rustup-src;};
@@ -112,7 +115,7 @@
           }: let
             extras = {
               networking = {inherit hostName;};
-              nixpkgs.overlays = [customOverlay];
+              nixpkgs.overlays = [nix-cachyos-kernel.overlays.pinned customOverlay];
               home-manager = {
                 extraSpecialArgs = specialArgs;
                 users.${username}.imports = homeImports;
