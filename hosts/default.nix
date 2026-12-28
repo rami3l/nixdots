@@ -5,7 +5,10 @@
 }: let
   inherit (const) username;
 in {
-  nix.settings.experimental-features = ["flakes" "nix-command"];
+  nix.settings = {
+    experimental-features = ["flakes" "nix-command"];
+    trusted-users = ["root" "@wheel"];
+  };
 
   home-manager = {
     useGlobalPkgs = true;
