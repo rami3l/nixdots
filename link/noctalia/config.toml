@@ -59,6 +59,9 @@ format = "%a %b %e %H:%M"
 [widget.control-center]
 glyph = "brand-apple-filled"
 
+[widget.control-center.actions]
+right = "panel-toggle session"
+
 [widget.media]
 hide_when_no_media = true
 hide_when_idle = false
