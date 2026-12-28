@@ -106,14 +106,8 @@
           };
         };
       in
-        lib.genAttrs' [
-          {
-            hostName = "RaXPS15";
-            imports = [nixos-hardware.nixosModules.dell-xps-15-9560];
-          }
-        ] (
-          {
-            hostName,
+        builtins.mapAttrs (
+          hostName: {
             imports ? [],
           }: let
             extras = {
@@ -135,10 +129,13 @@
                 extras
               ];
           in
-            lib.nameValuePair hostName (lib.nixosSystem {
+            lib.nixosSystem {
               inherit specialArgs modules;
               inherit (home) system;
-            })
-        );
+            }
+        )
+        {
+          RaXPS15 = {imports = [nixos-hardware.nixosModules.dell-xps-15-9560];};
+        };
     };
 }
