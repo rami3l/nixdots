@@ -7,6 +7,14 @@ lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
   homebrew.enable = false;
 
   programs = {
+    luciole = {
+      enable = true;
+      settings.browser = {
+        view_mode = "miller";
+        show_hidden = true;
+      };
+    };
+
     ghostty.enable = true;
   };
 

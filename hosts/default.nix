@@ -61,7 +61,6 @@ in {
       ghostty
       libsecret
       loupe
-      nautilus
       polkit_gnome
       ungoogled-chromium
       vlc
@@ -136,7 +135,13 @@ in {
 
   xdg.portal = {
     enable = true;
-    extraPortals = [pkgs.xdg-desktop-portal-gtk];
-    config.common."org.freedesktop.impl.portal.Settings" = "gtk";
+    extraPortals = with pkgs; [
+      luciole
+      xdg-desktop-portal-gtk
+    ];
+    config.common = {
+      default = ["gtk"];
+      "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
+    };
   };
 }
