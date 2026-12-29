@@ -7,6 +7,12 @@
   # Use the systemd-boot EFI boot loader.
   boot = {
     kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-lto-x86_64-v3;
+    # https://wiki.cachyos.org/configuration/general_system_tweaks/#power-saving-tweaks
+    kernelParams = [
+      "rcutree.enable_rcu_lazy=1"
+      "rcu_nocbs=all"
+    ];
+
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
@@ -24,6 +30,7 @@
 
   services = {
     fwupd.enable = true;
+
     keyd = {
       enable = true;
       keyboards.internal = {
@@ -39,6 +46,9 @@
         };
       };
     };
+
+    # https://wiki.cachyos.org/configuration/general_system_tweaks/#power-saving-tweaks
+    thermald.enable = true;
   };
 
   # Graphics
