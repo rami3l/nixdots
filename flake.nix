@@ -86,7 +86,7 @@
     homeImports = [
       inputs.homebrew.homeManagerModules.default
       inputs.luciole.homeModules.default
-      ./home.nix
+      ./home
     ];
   in {
     homeConfigurations =
