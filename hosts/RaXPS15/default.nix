@@ -6,7 +6,7 @@
 
   # Use the systemd-boot EFI boot loader.
   boot = {
-    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-lto-x86_64-v3;
+    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
     # https://wiki.cachyos.org/configuration/general_system_tweaks/#power-saving-tweaks
     kernelParams = [
       "rcutree.enable_rcu_lazy=1"
