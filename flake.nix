@@ -71,12 +71,15 @@
       rustup-unstable = final.callPackage ./pkgs/rustup-unstable {inherit (inputs) rustup-src;};
     };
 
-    mkConst = {
+    mkSpecialArgs = {
       home,
       isNixOS ? false,
     }: {
-      inherit (home) homeDirectory;
-      inherit username isNixOS;
+      inherit inputs;
+      const = {
+        inherit (home) homeDirectory;
+        inherit username isNixOS;
+      };
     };
 
     commonImports = [./nixpkgs-config.nix];
@@ -92,19 +95,16 @@
           inputs.home-manager.lib.homeManagerConfiguration {
             pkgs = inputs.nixpkgs.legacyPackages.${home.system}.extend customOverlay;
             modules = commonImports ++ homeImports;
-            extraSpecialArgs = {const = mkConst {inherit home;};};
+            extraSpecialArgs = mkSpecialArgs {inherit home;};
           }
       )
       homes;
 
     nixosConfigurations = let
       home = homes.linux;
-
-      specialArgs = {
-        const = mkConst {
-          inherit home;
-          isNixOS = true;
-        };
+      specialArgs = mkSpecialArgs {
+        inherit home;
+        isNixOS = true;
       };
     in
       builtins.mapAttrs (
