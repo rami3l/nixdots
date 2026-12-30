@@ -45,100 +45,98 @@
       flake = false;
     };
   };
-  outputs = inputs:
-    with inputs;
-    let
-      inherit (nixpkgs) lib;
+  outputs = inputs: let
+    inherit (inputs.nixpkgs) lib;
 
-      username = "rami3l";
+    username = "rami3l";
 
-      homes = {
-        macos = {
-          system = "aarch64-darwin";
-          homeDirectory = "/Users/${username}";
-        };
-        linux = {
-          system = "x86_64-linux";
-          homeDirectory = "/home/${username}";
-        };
+    homes = {
+      macos = {
+        system = "aarch64-darwin";
+        homeDirectory = "/Users/${username}";
       };
-
-      customOverlay = final: prev: let
-        system = prev.stdenv.hostPlatform.system;
-      in {
-        luciole = luciole.packages.${system}.default;
-        zen-browser = zen-browser.packages.${system}.default;
-
-        pacaptr-unstable = final.callPackage ./pkgs/pacaptr-unstable {inherit pacaptr-src;};
-        rustup-unstable = final.callPackage ./pkgs/rustup-unstable {inherit rustup-src;};
+      linux = {
+        system = "x86_64-linux";
+        homeDirectory = "/home/${username}";
       };
-
-      mkConst = {
-        home,
-        isNixOS ? false,
-      }: {
-        inherit (home) homeDirectory;
-        inherit username isNixOS;
-      };
-
-      commonImports = [./nixpkgs-config.nix];
-      homeImports = [
-        homebrew.homeManagerModules.default
-        luciole.homeModules.default
-        ./home.nix
-      ];
-    in {
-      homeConfigurations =
-        builtins.mapAttrs (
-          _: home:
-            home-manager.lib.homeManagerConfiguration {
-              pkgs = nixpkgs.legacyPackages.${home.system}.extend customOverlay;
-              modules = commonImports ++ homeImports;
-              extraSpecialArgs = {const = mkConst {inherit home;};};
-            }
-        )
-        homes;
-
-      nixosConfigurations = let
-        home = homes.linux;
-
-        specialArgs = {
-          const = mkConst {
-            inherit home;
-            isNixOS = true;
-          };
-        };
-      in
-        builtins.mapAttrs (
-          hostName: {
-            imports ? [],
-          }: let
-            extras = {
-              networking = {inherit hostName;};
-              nixpkgs.overlays = [nix-cachyos-kernel.overlays.pinned customOverlay];
-              home-manager = {
-                extraSpecialArgs = specialArgs;
-                users.${username}.imports = homeImports;
-              };
-            };
-
-            modules =
-              imports
-              ++ commonImports
-              ++ [
-                home-manager.nixosModules.home-manager
-                ./hosts
-                ./hosts/${hostName}
-                extras
-              ];
-          in
-            lib.nixosSystem {
-              inherit specialArgs modules;
-              inherit (home) system;
-            }
-        )
-        {
-          RaXPS15 = {imports = [nixos-hardware.nixosModules.dell-xps-15-9560];};
-        };
     };
+
+    customOverlay = final: prev: let
+      system = prev.stdenv.hostPlatform.system;
+    in {
+      luciole = inputs.luciole.packages.${system}.default;
+      zen-browser = inputs.zen-browser.packages.${system}.default;
+
+      pacaptr-unstable = final.callPackage ./pkgs/pacaptr-unstable {inherit (inputs) pacaptr-src;};
+      rustup-unstable = final.callPackage ./pkgs/rustup-unstable {inherit (inputs) rustup-src;};
+    };
+
+    mkConst = {
+      home,
+      isNixOS ? false,
+    }: {
+      inherit (home) homeDirectory;
+      inherit username isNixOS;
+    };
+
+    commonImports = [./nixpkgs-config.nix];
+    homeImports = [
+      inputs.homebrew.homeManagerModules.default
+      inputs.luciole.homeModules.default
+      ./home.nix
+    ];
+  in {
+    homeConfigurations =
+      builtins.mapAttrs (
+        _: home:
+          inputs.home-manager.lib.homeManagerConfiguration {
+            pkgs = inputs.nixpkgs.legacyPackages.${home.system}.extend customOverlay;
+            modules = commonImports ++ homeImports;
+            extraSpecialArgs = {const = mkConst {inherit home;};};
+          }
+      )
+      homes;
+
+    nixosConfigurations = let
+      home = homes.linux;
+
+      specialArgs = {
+        const = mkConst {
+          inherit home;
+          isNixOS = true;
+        };
+      };
+    in
+      builtins.mapAttrs (
+        hostName: {
+          imports ? [],
+        }: let
+          extras = {
+            networking = {inherit hostName;};
+            nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned customOverlay];
+            home-manager = {
+              extraSpecialArgs = specialArgs;
+              users.${username}.imports = homeImports;
+            };
+          };
+
+          modules =
+            imports
+            ++ commonImports
+            ++ [
+              inputs.home-manager.nixosModules.home-manager
+              ./hosts
+              ./hosts/${hostName}
+              extras
+            ];
+        in
+          lib.nixosSystem {
+            inherit specialArgs modules;
+            inherit (home) system;
+          }
+      )
+      {
+        RaXPS15 = {imports = [inputs.nixos-hardware.nixosModules.dell-xps-15-9560];};
+      };
+  };
 }
