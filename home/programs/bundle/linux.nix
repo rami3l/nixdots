@@ -20,7 +20,7 @@ lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
 
   home.packages = with pkgs; [
     bitwarden-desktop
-    evolutionWithPlugins
+    mailcraft
 
     # HACK: On macOS we still need to install quodlibet v4.7 from GitHub CI.
     # Switch to homebrew/nixpkgs once its available in any of these.
