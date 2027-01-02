@@ -13,7 +13,7 @@
   # its string form; using paths will result in links to generated sources in
   # the Nix store, which will make the feedback loop much slower and prone to
   # GC-caused breakage.
-  symlinkRoot = "${const.homeDirectory}/.config/nixdots/home/link";
+  symlinkRoot = "${const.nixdotsDirectory}/home/link";
 
   link = {
     files ? [],

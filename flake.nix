@@ -76,9 +76,11 @@
       nixosHostName ? null,
     }: {
       inherit inputs;
-      const = {
+      const = rec {
         inherit (home) homeDirectory;
         inherit username nixosHostName;
+
+        nixdotsDirectory = "${homeDirectory}/.config/nixdots";
       };
     };
 
