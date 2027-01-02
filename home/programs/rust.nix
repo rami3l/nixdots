@@ -21,6 +21,6 @@ in {
       rustup-unstable
     ]
     ++ optionals stdenv.hostPlatform.isLinux [
-      clang
+      gcc
     ];
 }
