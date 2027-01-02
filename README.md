@@ -12,10 +12,16 @@ to change):
 ### NixOS + Home Manager
 
 NixOS profiles are named after the hostname of the machine, which then import
-the corresponding Home Manager profile. To apply the configuration, run:
+the corresponding Home Manager profile. To bootstrap the configuration, run:
 
 ```console
 > sudo nixos-rebuild switch --flake ".#$(hostname)"
+```
+
+Afterwards, you can apply the configuration like so:
+
+```console
+> nh os switch .
 ```
 
 ### Home Manager Only
@@ -30,7 +36,7 @@ actual profile name such as `macos` or `linux`):
 Afterwards, you can apply the configuration like so:
 
 ```console
-> home-manager switch --flake .#<profile>
+> nh home switch . -c <profile>
 ```
 
 #### Enable GPU Acceleration
