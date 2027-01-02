@@ -73,12 +73,12 @@
 
     mkSpecialArgs = {
       home,
-      isNixOS ? false,
+      nixosHostName ? null,
     }: {
       inherit inputs;
       const = {
         inherit (home) homeDirectory;
-        inherit username isNixOS;
+        inherit username nixosHostName;
       };
     };
 
@@ -100,17 +100,17 @@
       )
       homes;
 
-    nixosConfigurations = let
-      home = homes.linux;
-      specialArgs = mkSpecialArgs {
-        inherit home;
-        isNixOS = true;
-      };
-    in
+    nixosConfigurations =
       builtins.mapAttrs (
         hostName: {
           imports ? [],
         }: let
+          home = homes.linux;
+          specialArgs = mkSpecialArgs {
+            inherit home;
+            nixosHostName = hostName;
+          };
+
           extras = {
             networking = {inherit hostName;};
             nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned customOverlay];

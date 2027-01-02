@@ -39,5 +39,5 @@ in {
   };
 
   programs.home-manager.enable = true;
-  targets.genericLinux.enable = stdenv.hostPlatform.isLinux && !const.isNixOS;
+  targets.genericLinux.enable = stdenv.hostPlatform.isLinux && isNull const.nixosHostName;
 }
